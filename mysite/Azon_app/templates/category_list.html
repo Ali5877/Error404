@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категории</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #667eea;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin-right: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .category-name {
+            font-size: 1.5em;
+            color: #2d3748;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .card-body {
+            color: #718096;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .item-count {
+            color: #a0aec0;
+            font-size: 0.9em;
+        }
+
+        .arrow {
+            width: 35px;
+            height: 35px;
+            background: #f7fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .arrow {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+                margin-bottom: 30px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .category-card {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Все категории</h1>
+        <div class="categories-grid">
+            <!-- Примеры категорий -->
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">📱</div>
+                    <p class="category-name">Электроника</p>
+                </div>
+                <div class="card-body">
+                    Смартфоны, ноутбуки, планшеты и аксессуары для современной жизни
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">124 товара</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">👕</div>
+                    <p class="category-name">Одежда</p>
+                </div>
+                <div class="card-body">
+                    Модная одежда для мужчин, женщин и детей на любой сезон
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">89 товаров</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">🏠</div>
+                    <p class="category-name">Дом и сад</p>
+                </div>
+                <div class="card-body">
+                    Всё для уютного дома и красивого сада
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">156 товаров</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">⚽</div>
+                    <p class="category-name">Спорт</p>
+                </div>
+                <div class="card-body">
+                    Спортивный инвентарь и экипировка для активного образа жизни
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">67 товаров</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">📚</div>
+                    <p class="category-name">Книги</p>
+                </div>
+                <div class="card-body">
+                    Бестселлеры, классика и новинки литературы
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">203 товара</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="card-header">
+                    <div class="category-icon">🎮</div>
+                    <p class="category-name">Игры</p>
+                </div>
+                <div class="card-body">
+                    Видеоигры, консоли и аксессуары для геймеров
+                </div>
+                <div class="card-footer">
+                    <span class="item-count">94 товара</span>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.category-card');
+
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryName = this.querySelector('.category-name').textContent;
+                alert(`Вы выбрали категорию: ${categoryName}`);
+            });
+        });
+    </script>
+</body>
+</html>
